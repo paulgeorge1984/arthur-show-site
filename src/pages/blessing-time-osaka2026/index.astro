@@ -111,7 +111,7 @@ const structuredData = {
 					</a>
 					<a
 						href="#osaka-short"
-						data-blessing-campaign-window
+						hidden
 						data-blessing-campaign-link
 						data-campaign-placement="event_short_jump"
 					>60秒の映像を見る</a>
@@ -128,7 +128,7 @@ const structuredData = {
 			class="blessing-time-video blessing-time-video-short"
 			id="osaka-short"
 			aria-labelledby="osaka-short-title"
-			data-blessing-campaign-window
+			hidden
 		>
 			<div class="blessing-time-video-copy">
 				<p class="blessing-time-section-label">60 SEC PREVIEW / OSAKA</p>
@@ -405,6 +405,7 @@ const structuredData = {
 </Layout>
 
 <style>
+	[hidden] { display: none !important; }
 	.blessing-time-page {
 		--bt-ink: #141414;
 		--bt-paper: #f7f4ec;

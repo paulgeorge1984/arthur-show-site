@@ -3,7 +3,6 @@ import SiteFooter from '../components/SiteFooter.astro';
 import LanguageMenu from '../components/LanguageMenu.astro';
 import MobileSavePrompt from '../components/MobileSavePrompt.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
-import BlessingTimeCampaignBar from '../components/BlessingTimeCampaignBar.astro';
 
 interface Props {
 	title: string;
@@ -110,7 +109,6 @@ const isCurrent = (href: string) => {
 	return currentPath.startsWith(href);
 };
 const navItems = [
-	{ href: "/blessing-time-osaka2026/", label: "今週土曜 7.18｜大阪・入場無料", active: isCurrent("/blessing-time-osaka2026/"), featured: true },
 	{ href: "/#messages", label: "Arthur Hollands' Message", active: currentPath === "/" },
 	{ href: "/walk-across-fuji-2026/", label: "富士山一周十字架行進 2026", active: isCurrent("/walk-across-fuji-2026/") },
 	{ href: "/walk-across-sado/", label: "SADO ISLAND 2026", active: isCurrent("/walk-across-sado/") },
@@ -198,10 +196,7 @@ const navItems = [
 						{navItems.map((item) => (
 							<a
 								href={item.href}
-								class:list={{ active: item.active, 'blessing-nav-item': item.featured }}
-								data-blessing-campaign-link={item.featured}
-								data-blessing-campaign-window={item.featured}
-								data-campaign-placement={item.featured ? 'nav' : undefined}
+								class:list={{ active: item.active }}
 							>
 								{item.label}
 							</a>
@@ -219,17 +214,13 @@ const navItems = [
 						{navItems.map((item) => (
 							<a
 								href={item.href}
-								class:list={{ active: item.active, 'blessing-nav-item': item.featured }}
-								data-blessing-campaign-link={item.featured}
-								data-blessing-campaign-window={item.featured}
-								data-campaign-placement={item.featured ? 'nav' : undefined}
+								class:list={{ active: item.active }}
 							>
 								{item.label}
 							</a>
 						))}
 					</nav>
 				</div>
-				<BlessingTimeCampaignBar />
 			</>
 		)}
 
