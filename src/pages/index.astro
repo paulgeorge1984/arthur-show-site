@@ -350,6 +350,15 @@ const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(bo
 	structuredData={homeStructuredData}
 >
 	<div class="container">
+		<a class="budokan-feature" href="/budokan/">
+			<img src="/assets/giovanni-budokan-20270315.png" alt="" width="1200" height="1200" />
+			<span class="budokan-feature-copy">
+				<span>2027年3月15日（月）</span>
+				<strong>アーサー・ホーランド 日本武道館出演決定</strong>
+				<span lang="en">GIOVANNI DREAM OF SOUL 2027</span>
+			</span>
+			<span class="budokan-feature-action">公演詳細・チケット <span aria-hidden="true">→</span></span>
+		</a>
 		<details class="home-event-drawer" open>
 			<summary class="home-event-summary">
 				<span class="home-event-summary-media upcoming-events-summary-media" aria-hidden="true">
@@ -735,6 +744,20 @@ const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(bo
 		max-width: 980px;
 		margin: 0 auto;
 		padding: 0 20px;
+	}
+
+	.budokan-feature { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(12px, 2.5vw, 32px); margin-bottom: 20px; padding-right: 22px; background: #191623; color: #fff; border: 1px solid #c8a760; text-decoration: none; }
+	.budokan-feature img { display: block; width: clamp(86px, 13vw, 158px); height: auto; }
+	.budokan-feature-copy { display: grid; gap: 3px; line-height: 1.35; padding: 8px 0; }
+	.budokan-feature-copy strong { font-size: clamp(1.1rem, 2.6vw, 2rem); text-wrap: balance; }
+	.budokan-feature-copy span, .budokan-feature-action { color: #eed294; font-weight: 700; }
+	.budokan-feature:hover .budokan-feature-action, .budokan-feature:focus-visible .budokan-feature-action { text-decoration: underline; }
+	@media (max-width: 680px) {
+		.budokan-feature { grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 0; padding: 10px; }
+		.budokan-feature img { grid-row: span 2; }
+		.budokan-feature-copy { padding: 0; }
+		.budokan-feature-copy span, .budokan-feature-action { font-size: .8rem; }
+		.budokan-feature-action { margin-top: 5px; }
 	}
 
 	.home-event-drawer {
