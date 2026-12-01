@@ -109,6 +109,7 @@ const isCurrent = (href: string) => {
 	return currentPath.startsWith(href);
 };
 const navItems = [
+	{ href: "/budokan/", label: "武道館", active: isCurrent("/budokan/") },
 	{ href: "/#messages", label: "Arthur Hollands' Message", active: currentPath === "/" },
 	{ href: "/walk-across-fuji-2026/", label: "富士山一周十字架行進 2026", active: isCurrent("/walk-across-fuji-2026/") },
 	{ href: "/walk-across-sado/", label: "SADO ISLAND 2026", active: isCurrent("/walk-across-sado/") },

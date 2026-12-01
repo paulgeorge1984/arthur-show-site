@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GiovanniBudokanEvent from '../../components/GiovanniBudokanEvent.astro';
+---
+
+<Layout
+  title="日本武道館出演｜GIOVANNI DREAM OF SOUL 2027"
+  description="2027年3月15日（月）19:00〜21:00、アーサー・ホーランドが日本武道館に出演。音楽ゲストはEncounter TYO、サルーキ＝。公演チラシとチケットのお申し込みはこちら。"
+  canonicalPath="/budokan/"
+  image="/assets/giovanni-budokan-20270315.png"
+  imageAlt="GIOVANNI DREAM OF SOUL 2027 日本武道館出演の公式チラシ"
+  imageWidth={1200}
+  imageHeight={1200}
+  imageType="image/png"
+>
+  <article class="budokan-page">
+    <div class="content">
+      <h1>アーサー・ホーランド 日本武道館出演</h1>
+      <GiovanniBudokanEvent />
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .budokan-page { background: #101010; color: #f5f1e8; padding: clamp(28px, 5vw, 64px) max(16px, 4vw); }
+  .content { max-width: 1120px; margin: 0 auto; }
+  h1 { margin: 0 0 0.7em; font-size: clamp(1.6rem, 4vw, 3.2rem); line-height: 1.35; text-wrap: balance; }
+</style>

@@ -21,6 +21,7 @@ export async function GET() {
 
 	const staticPaths = [
 		{ path: '/', changefreq: 'daily', priority: '1.0' },
+		{ path: '/budokan/', changefreq: 'weekly', priority: '0.9' },
 		{ path: '/arthur-hollands-show/', changefreq: 'weekly', priority: '0.9' },
 		{ path: '/walk-across/', changefreq: 'weekly', priority: '0.8' },
 		{ path: '/walk-across-goto2026/', changefreq: 'daily', priority: '0.9' },
