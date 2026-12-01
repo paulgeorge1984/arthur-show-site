@@ -1,0 +1,32 @@
+---
+const poster = '/assets/giovanni-budokan-20270315.png';
+---
+
+<section id="giovanni-budokan-20270315" class="budokan" aria-labelledby="giovanni-budokan-title">
+  <a class="poster" href={poster} target="_blank" rel="noopener noreferrer" aria-label="日本武道館出演のチラシを原寸で開く">
+    <img src={poster} alt="GIOVANNI DREAM OF SOUL 2027 in 武道館　アーサー・ホーランド出演決定！　2027年3月15日（月）" width="1200" height="1200" loading="lazy" />
+  </a>
+  <div class="copy">
+    <h2 id="giovanni-budokan-title">GIOVANNI DREAM OF SOUL 2027<br />出演決定</h2>
+    <p>2027年3月15日、アーサー・ホーランドが日本武道館で開催される「GIOVANNI DREAM OF SOUL 2027」に出演します。<br />
+      音楽ゲストには、Encounter TYO、サルーキ＝が登場。音楽とメッセージが響き合う、この特別なステージをぜひ会場で体感してください。</p>
+    <p><strong>日時：2027年3月15日（月）</strong><br />会場：日本武道館<br />出演時間：19:00〜21:00</p>
+    <p><a href="https://eplus.jp/giovanni-arthurhollands/">チケットのお申し込みはこちら</a><br />ぜひお早めにチケットをお求めください。</p>
+    <p>皆さまのご来場をお待ちしています。</p>
+    <a href={poster} target="_blank" rel="noopener noreferrer">チラシを拡大する</a>
+  </div>
+</section>
+
+<style>
+  .budokan { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); width: 100%; box-sizing: border-box; border: 1px solid #75613c; background: #171717; color: #f5f1e8; }
+  .poster { display: block; align-self: start; }
+  .poster img { display: block; width: 100%; height: auto; }
+  .copy { min-width: 0; padding: 28px; line-height: 1.85; overflow-wrap: anywhere; }
+  .copy h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); margin: 0 0 16px; line-height: 1.4; }
+  .copy p { margin: 0 0 16px; }
+  .copy a { color: #d8b76e; font-weight: 700; text-decoration: underline; }
+  @media (max-width: 640px) {
+    .budokan { grid-template-columns: minmax(0, 1fr); }
+    .copy { padding: 20px 16px; }
+  }
+</style>

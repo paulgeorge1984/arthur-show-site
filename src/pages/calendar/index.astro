@@ -1,4 +1,5 @@
 ---
+import GiovanniBudokanEvent from '../../components/GiovanniBudokanEvent.astro';
 import HiscallChristmasEvent from '../../components/HiscallChristmasEvent.astro';
 import BlessingNightNarimasu2026 from '../../components/BlessingNightNarimasu2026.astro';
 import NarimasuChristmasEve2026 from '../../components/NarimasuChristmasEve2026.astro';
@@ -94,6 +95,10 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			<NarimasuChristmasEve2026 />
 		</div>
 
+		<div class="calendar-special-event">
+			<GiovanniBudokanEvent />
+		</div>
+
 		<section class="calendar-section" id="calendar-events" aria-labelledby="calendar-title">
 			<div class="calendar-heading">
 				<div>
@@ -170,6 +175,14 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			},
 		];
 		const MANUAL_EVENTS = [
+			{
+				id: 'manual-giovanni-budokan-2027-03-15',
+				summary: 'GIOVANNI DREAM OF SOUL 2027',
+				description: '出演：アーサー・ホーランド／音楽ゲスト：Encounter TYO、サルーキ＝\nチケット：https://eplus.jp/giovanni-arthurhollands/',
+				location: '日本武道館',
+				start: { dateTime: '2027-03-15T19:00:00+09:00', timeZone: TOKYO_TIME_ZONE },
+				end: { dateTime: '2027-03-15T21:00:00+09:00', timeZone: TOKYO_TIME_ZONE },
+			},
 			{
 				id: 'manual-blessing-night-narimasu-2026-12-08',
 				summary: 'BLESSING NIGHT SPECIAL WORSHIP NIGHT 成増',
@@ -978,6 +991,7 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			if (date === '2026-12-08') return title === 'ブレッシングナイト＠成増';
 			if (date === '2026-12-12') return /^(?:OCC\s*)?MASTER\s*SEED\s*クリスマス集会$/i.test(title);
 			if (date === '2026-12-13') return title === '成増教会' || title === '成増教会 特別礼拝';
+			if (date === '2027-03-15') return /giovanni\s+dream\s+of\s+soul/i.test(title);
 			if (date === '2026-12-24') return title === '成増教会クリスマスイブ';
 			return false;
 		}
