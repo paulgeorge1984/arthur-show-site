@@ -10,12 +10,12 @@ on:
 
 concurrency:
   group: deploy-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  cancel-in-progress: false
 
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
 
@@ -80,19 +80,11 @@ jobs:
               const articleIsLive = response.ok && html.includes(canonical) && html.includes(videoMarker);
               if (!articleIsLive) return false;
 
-              // This article may be published by the dedicated timed job
-              // before the full site build. Keep the regular cron active until
-              // the homepage also includes the new article.
-              if (candidate.slug === '2026-11-18-nihonbashi-kanon') {
-                const homeResponse = await fetch('https://arthur-show.com/', {
-                  redirect: 'follow',
-                  signal: AbortSignal.timeout(10000),
-                  headers: { 'user-agent': 'arthur-show-scheduled-publish-check' },
-                });
-                const homeHtml = await homeResponse.text();
-                return homeResponse.ok && homeHtml.includes(`/messages/${candidate.slug}/`);
-              }
-              return true;
+              const homeResponse = await fetch('https://arthur-show.com/', {
+                headers: { 'user-agent': 'arthur-show-scheduled-publish-check' },
+                signal: AbortSignal.timeout(10000),
+              });
+              return homeResponse.ok && (await homeResponse.text()).includes(`/messages/${candidate.slug}/`);
             } catch (error) {
               console.error(`Could not verify ${url}: ${error.message}`);
               return false;
@@ -100,6 +92,16 @@ jobs:
           }
 
           (async () => {
+            // A queued schedule can supersede a queued push in GitHub's concurrency
+            // group. Recover the latest main revision, including future releases.
+            const deployed = await fetch(
+              `https://arthur-show.com/messages/release-times.json?sha=${process.env.GITHUB_SHA}`,
+              { signal: AbortSignal.timeout(10000), headers: { 'user-agent': 'arthur-show-scheduled-publish-check' } },
+            );
+            if (!deployed.ok || (await deployed.json()).revision !== process.env.GITHUB_SHA) {
+              console.log('should_deploy=true');
+              return;
+            }
             for (const candidate of candidates) {
               if (!(await isAlreadyLive(candidate))) {
                 console.error(`Scheduled article is ready but not live: ${candidate.slug}`);
@@ -121,7 +123,11 @@ jobs:
         if: steps.publish_window.outputs.should_deploy == 'true'
         env:
           PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.PUBLIC_GA_MEASUREMENT_ID }}
-        run: npm run build
+          PREPARE_TIMED_MESSAGES: '1'
+        run: |
+          npm run build
+          node scripts/prepare-timed-messages.mjs
+          test ! -e dist/messages/_scheduled
       - name: Deploy to XServer over FTPS
         if: steps.publish_window.outputs.should_deploy == 'true'
         env:
@@ -144,6 +150,12 @@ jobs:
           set net:max-retries 3
           set net:timeout 20
           # Preserve server-specific configuration and never delete remote files.
-          mirror --reverse --verbose --parallel=4 --exclude-glob .htaccess --exclude-glob .user.ini ./dist/ ./
+          mirror --reverse --verbose --parallel=4 --exclude-glob .htaccess --exclude-glob .user.ini --exclude '^index[.]html$' --exclude-glob release-times.json --exclude-glob _scheduled/ ./dist/ ./
+          # Publish the registry last, after all handlers, static pages and images.
+          put dist/messages/release-times.json -o messages/release-times.json
+          put dist/index.html -o index.html
           bye
           EOF
+      - name: Verify public article and timed handlers
+        if: steps.publish_window.outputs.should_deploy == 'true'
+        run: node scripts/verify-timed-messages.mjs

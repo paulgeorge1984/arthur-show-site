@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { timedMessagePaths } from '../../../scripts/timed-message-paths.mjs';
 import Layout from '../../layouts/Layout.astro';
 import YoutubeSubscribeBanner from '../../components/YoutubeSubscribeBanner.astro';
 import { slideNotesByDeckId } from '../../data/slideNotes';
@@ -55,13 +56,16 @@ export async function getStaticPaths() {
     .map(entry => ({
       params: { slug: entry.slug }, props: { entry },
     }));
+  const scheduledPaths = process.env.PREPARE_TIMED_MESSAGES === '1'
+    ? timedMessagePaths(allEntries, currentBuildTime)
+    : [];
   const privatePreviewPaths = allEntries.flatMap((entry) => {
     const previewSlug = privatePreviewSlugs[entry.slug];
     return previewSlug
       ? [{ params: { slug: previewSlug }, props: { entry, isPreview: true } }]
       : [];
   });
-  return [...publishedPaths, ...privatePreviewPaths];
+  return [...publishedPaths, ...privatePreviewPaths, ...scheduledPaths];
 }
 
 const { entry, isPreview = false } = Astro.props;

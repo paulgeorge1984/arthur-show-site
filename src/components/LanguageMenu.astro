@@ -1,6 +1,7 @@
 ---
+interface Props { pagePath?: string }
 const siteUrl = 'https://arthur-show.com';
-const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const canonicalURL = new URL(Astro.props.pagePath ?? Astro.url.pathname, siteUrl).href;
 const translateLanguages = [
 	{ code: 'en', label: 'English' },
 	{ code: 'zh-CN', label: '中文(简体)' },
