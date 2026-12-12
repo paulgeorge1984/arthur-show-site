@@ -1,12 +1,8 @@
 ---
 import GiovanniBudokanEvent from '../../components/GiovanniBudokanEvent.astro';
 import HiscallChristmasEvent from '../../components/HiscallChristmasEvent.astro';
-import BlessingNightNarimasu2026 from '../../components/BlessingNightNarimasu2026.astro';
 import BlessingNightShimokitazawa2027 from '../../components/BlessingNightShimokitazawa2027.astro';
 import NarimasuChristmasEve2026 from '../../components/NarimasuChristmasEve2026.astro';
-import KobePrisonChristmasEvent from '../../components/KobePrisonChristmasEvent.astro';
-import SaitamaChristmasEvent from '../../components/SaitamaChristmasEvent.astro';
-import ShinkaichiChristmasEvent from '../../components/ShinkaichiChristmasEvent.astro';
 import Layout from '../../layouts/Layout.astro';
 
 const officialScheduleUrl = 'https://www.arthurhollands.com/%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB';
@@ -75,22 +71,6 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 					</a>
 				</div>
 			</section>
-
-		<div class="calendar-special-event blessing-night-narimasu-feature">
-			<BlessingNightNarimasu2026 />
-		</div>
-
-		<div class="calendar-special-event shinkaichi-christmas-feature">
-			<ShinkaichiChristmasEvent />
-		</div>
-
-		<div class="calendar-special-event">
-			<KobePrisonChristmasEvent />
-		</div>
-
-		<div class="calendar-special-event">
-			<SaitamaChristmasEvent />
-		</div>
 
 		<div class="calendar-special-event hiscall-christmas-feature">
 			<HiscallChristmasEvent />
@@ -209,7 +189,6 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 					'Arthur Hollands Talk Live／Music Guest：三上勝久バンド with 古川初穂',
 					'入場無料（自由献金）／会場に駐車場はありません。',
 					'お問い合わせ：mag.manak@gmail.com（MAG金子）',
-					'https://arthur-show.com/calendar/#blessing-night-narimasu-20261208',
 				].join('\n'),
 				location: 'キリスト兄弟団 成増教会（東京都練馬区旭町3-32-18）',
 				start: { dateTime: '2026-12-08T19:00:00+09:00', timeZone: TOKYO_TIME_ZONE },
@@ -259,7 +238,6 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 				description: [
 					'受刑者の方を対象とした所内集会のため、一般の方は参加できません。',
 					'アーサー・ホーランド先生のメッセージを通して、ジーザスの愛が受刑者の方一人ひとりの心に届きますように。どうぞお祈りください。',
-					'https://arthur-show.com/calendar/#kobe-prison-christmas-20261211',
 				].join('\n'),
 				location: '神戸刑務所',
 				start: { dateTime: '2026-12-11T09:30:00+09:00', timeZone: TOKYO_TIME_ZONE },
@@ -268,7 +246,7 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			{
 				id: 'manual-saitama-christmas-2026-12-11',
 				summary: '第34回さいたま市民クリスマス2026',
-				description: '18:00開場／18:45開演\n「最高のプレゼント」 アーサー・ホーランド、堀井ローレン出演。\n大人（高校生以上）前売900円／当日1,500円、小・中学生500円、未就学児無料。全席自由・手話通訳あり。\nお問い合わせ：さいたま市民クリスマス実行委員会 048-689-1115\nhttps://arthur-show.com/calendar/#saitama-christmas-20261211\nhttps://ameblo.jp/saitamachristmas/entry-12982221699.html',
+				description: '18:00開場／18:45開演\n「最高のプレゼント」 アーサー・ホーランド、堀井ローレン出演。\n大人（高校生以上）前売900円／当日1,500円、小・中学生500円、未就学児無料。全席自由・手話通訳あり。\nお問い合わせ：さいたま市民クリスマス実行委員会 048-689-1115\nhttps://ameblo.jp/saitamachristmas/entry-12982221699.html',
 				location: 'RaiBoC Hall（さいたま市民会館おおみや）大ホール・大宮門街7階',
 				start: { dateTime: '2026-12-11T18:45:00+09:00', timeZone: TOKYO_TIME_ZONE },
 				end: null,
@@ -292,7 +270,7 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			{
 				id: 'manual-shinkaichi-christmas-2026-12-10',
 				summary: '新開地クリスマス',
-				description: '講師：アーサー・ホーランド牧師\n会場電話：078-576-3324\nhttps://arthur-show.com/calendar/#shinkaichi-christmas-20261210',
+				description: '講師：アーサー・ホーランド牧師\n会場電話：078-576-3324',
 				location: '湊川伝道館（神戸市兵庫区新開地2-6-7）',
 				start: { dateTime: '2026-12-10T19:00:00+09:00', timeZone: TOKYO_TIME_ZONE },
 				end: null,
@@ -1013,6 +991,8 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			if (date === '2026-11-27') return /^IGNITE$/i.test(title);
 			if (date === '2026-12-11') return /^(?:第34回)?\s*さいたま市民クリスマス(?:\s*2026)?$/.test(title);
 			if (date === '2026-12-08') return title === 'ブレッシングナイト＠成増';
+			// The OCC party was listed as all-day, but the organizer specified 17:30–19:30 JST.
+			if (date === '2026-12-12' && event.id === '4ftblapdieeqcn96qrh6j8b0f6') return true;
 			if (date === '2026-12-12') return /^(?:OCC\s*)?MASTER\s*SEED\s*クリスマス集会$/i.test(title);
 			if (date === '2026-12-13') return title === '成増教会' || title === '成増教会 特別礼拝';
 			if (date === '2027-01-22') {
