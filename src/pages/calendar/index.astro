@@ -2,6 +2,7 @@
 import GiovanniBudokanEvent from '../../components/GiovanniBudokanEvent.astro';
 import HiscallChristmasEvent from '../../components/HiscallChristmasEvent.astro';
 import BlessingNightNarimasu2026 from '../../components/BlessingNightNarimasu2026.astro';
+import BlessingNightShimokitazawa2027 from '../../components/BlessingNightShimokitazawa2027.astro';
 import NarimasuChristmasEve2026 from '../../components/NarimasuChristmasEve2026.astro';
 import KobePrisonChristmasEvent from '../../components/KobePrisonChristmasEvent.astro';
 import SaitamaChristmasEvent from '../../components/SaitamaChristmasEvent.astro';
@@ -99,6 +100,10 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			<NarimasuChristmasEve2026 />
 		</div>
 
+		<div class="calendar-special-event">
+			<BlessingNightShimokitazawa2027 />
+		</div>
+
 		<section class="calendar-section" id="calendar-events" aria-labelledby="calendar-title">
 			<div class="calendar-heading">
 				<div>
@@ -175,6 +180,19 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			},
 		];
 		const MANUAL_EVENTS = [
+			{
+				id: 'manual-blessing-night-shimokitazawa-2027-01-22',
+				summary: 'BLESSING NIGHT 下北沢',
+				description: [
+					'18:30開場／19:00開演',
+					'トーク：アーサー・ホーランド／音楽ゲスト：サルーキ＝',
+					'3,000円（飲食代別途）',
+					'お問い合わせ：mag.manak@gmail.com（MAG金子）',
+				].join('\n'),
+				location: 'Com.Cafe音倉（〒155-0031 東京都世田谷区北沢2-26-23 EL NIU B1F）',
+				start: { dateTime: '2027-01-22T19:00:00+09:00', timeZone: TOKYO_TIME_ZONE },
+				end: null,
+			},
 			{
 				id: 'manual-giovanni-budokan-2027-03-15',
 				summary: 'GIOVANNI DREAM OF SOUL 2027',
@@ -794,6 +812,12 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 		}
 
 		function resolveRelatedEventLinks(event) {
+			if (event.id === 'manual-blessing-night-shimokitazawa-2027-01-22') {
+				return [
+					{ label: 'チラシ・公演詳細', url: '/calendar/#blessing-night-shimokitazawa-20270122' },
+					{ label: '公演を予約する', url: 'https://ticket.blessingnight.jp/evticket/20270122' },
+				];
+			}
 			if (event.id === 'manual-masterseed-christmas-2026-12-12') {
 				return [{ label: 'お茶の水クリスチャン・センター 公式サイト', url: 'https://ochanomizu.cc/' }];
 			}
@@ -991,6 +1015,9 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			if (date === '2026-12-08') return title === 'ブレッシングナイト＠成増';
 			if (date === '2026-12-12') return /^(?:OCC\s*)?MASTER\s*SEED\s*クリスマス集会$/i.test(title);
 			if (date === '2026-12-13') return title === '成増教会' || title === '成増教会 特別礼拝';
+			if (date === '2027-01-22') {
+				return /^(?:blessing\s*night|ブレッシングナイト)\s*(?:[＠@]|in\s+)?\s*下北沢(?:$|[\s（(])/i.test(title);
+			}
 			if (date === '2027-03-15') return /giovanni\s+dream\s+of\s+soul/i.test(title);
 			if (date === '2026-12-24') return title === '成増教会クリスマスイブ';
 			return false;

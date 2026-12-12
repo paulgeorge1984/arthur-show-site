@@ -1,0 +1,44 @@
+---
+const front = '/assets/blessing-night-shimokitazawa-20270122-front.jpg';
+const back = '/assets/blessing-night-shimokitazawa-20270122-back.jpg';
+---
+
+<section id="blessing-night-shimokitazawa-20270122" class="blessing-shimokitazawa" aria-label="2027年1月22日 BLESSING NIGHT 下北沢">
+  <div class="posters">
+    <a href={front} target="_blank" rel="noopener noreferrer" aria-label="BLESSING NIGHT 下北沢のチラシ表面を原寸で開く">
+      <img src={front} alt="BLESSING NIGHT 下北沢のチラシ表面。2027年1月22日、音楽ゲストはサルーキ＝" width="1025" height="1280" loading="lazy" />
+    </a>
+    <a href={back} target="_blank" rel="noopener noreferrer" aria-label="BLESSING NIGHT 下北沢のチラシ裏面を原寸で開く">
+      <img src={back} alt="BLESSING NIGHT 下北沢のチラシ裏面。アーサー・ホーランドとサルーキ＝のプロフィール" width="1025" height="1280" loading="lazy" />
+    </a>
+  </div>
+  <div class="copy">
+    <p class="kicker">Arthur Hollands Talk Live</p>
+    <h2>BLESSING NIGHT <span>下北沢</span></h2>
+    <p>不良牧師アーサー・ホーランドが語る、聖なる夜のトークライブ。音楽ゲストにサルーキ＝を迎えます。</p>
+    <p class="date"><time datetime="2027-01-22T19:00:00+09:00">2027年1月22日（金）</time><br />18:30 開場／19:00 開演</p>
+    <h3>Com.Cafe音倉</h3>
+    <p>〒155-0031 東京都世田谷区北沢2-26-23 EL NIU B1F</p>
+    <p>3,000円（飲食代別途）</p>
+    <p><a class="flyer-link" href="https://ticket.blessingnight.jp/evticket/20270122" target="_blank" rel="noopener noreferrer">1月22日の公演を予約する</a></p>
+    <p>お問い合わせ　MAG金子<br /><a href="mailto:mag.manak@gmail.com">mag.manak@gmail.com</a></p>
+  </div>
+</section>
+
+<style>
+  .blessing-shimokitazawa { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); width:100%; box-sizing:border-box; border:1px solid #75613c; background:#171717; color:#f5f1e8; }
+  .posters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; align-content:center; }
+  .posters a { display:block; min-width:0; }
+  .posters img { display:block; width:100%; height:auto; object-fit:contain; }
+  .copy { min-width:0; padding:28px; line-height:1.85; overflow-wrap:anywhere; }
+  .copy p { margin:0 0 16px; }
+  .kicker, .flyer-link, .copy a { color:#d8b76e; }
+  .kicker, .flyer-link, .date { font-weight:700; }
+  h2 { font-size:clamp(1.6rem, 3vw, 2.4rem); margin:0 0 16px; line-height:1.4; }
+  h2 span { white-space:nowrap; }
+  h3 { font-size:1.15rem; margin:0 0 8px; }
+  .copy p:last-child { margin-bottom:0; }
+  .flyer-link { display:inline-block; border:1px solid currentColor; padding:8px 16px; }
+  .flyer-link:hover, .flyer-link:focus-visible { color:#171717; background:#d8b76e; }
+  @media(max-width:760px) { .blessing-shimokitazawa { grid-template-columns:minmax(0,1fr); } .copy { padding:20px 16px; } }
+</style>
