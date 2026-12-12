@@ -796,7 +796,7 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 					{ label: '公演を予約する', url: 'https://ticket.blessingnight.jp/evticket/20270122' },
 				];
 			}
-			if (event.id === 'manual-masterseed-christmas-2026-12-12') {
+			if (event.id === 'manual-masterseed-christmas-2026-12-12' || event.id === '4ftblapdieeqcn96qrh6j8b0f6') {
 				return [{ label: 'お茶の水クリスチャン・センター 公式サイト', url: 'https://ochanomizu.cc/' }];
 			}
 			if (isSadoEvangelisticMeetingEvent(event)) {
@@ -965,7 +965,7 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 		function isShinkaichiChristmasEvent(event) {
 			const startKey = event.start?.date || getDateKeyFromDate(getEventStart(event));
 			return startKey === '2026-12-10'
-				&& /新開地\s*クリスマス/.test(event.summary || '');
+				&& (event.id === '2a70uj3h651ru04pv2mdgp91eq' || /新開地\s*クリスマス/.test(event.summary || ''));
 		}
 
 		function isHiscallChristmasEvent(event) {
@@ -991,8 +991,6 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			if (date === '2026-11-27') return /^IGNITE$/i.test(title);
 			if (date === '2026-12-11') return /^(?:第34回)?\s*さいたま市民クリスマス(?:\s*2026)?$/.test(title);
 			if (date === '2026-12-08') return title === 'ブレッシングナイト＠成増';
-			// The OCC party was listed as all-day, but the organizer specified 17:30–19:30 JST.
-			if (date === '2026-12-12' && event.id === '4ftblapdieeqcn96qrh6j8b0f6') return true;
 			if (date === '2026-12-12') return /^(?:OCC\s*)?MASTER\s*SEED\s*クリスマス集会$/i.test(title);
 			if (date === '2026-12-13') return title === '成増教会' || title === '成増教会 特別礼拝';
 			if (date === '2027-01-22') {
@@ -1005,8 +1003,16 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 
 		function mergeManualEvents(events, range) {
 			// Only the identified official entries are superseded by the confirmed schedule.
-			events = events.filter((event) => !isReplacedScheduleEvent(event));
-			// Replace only an official entry with this event's exact title and date.
+			events = events.filter((event) => !isReplacedScheduleEvent(event)).map((event) => {
+				// Use the hours in the OCC party description instead of its all-day placeholder.
+				if (event.id !== '4ftblapdieeqcn96qrh6j8b0f6' || event.start?.date !== '2026-12-12') return event;
+				return {
+					...event,
+					start: { dateTime: '2026-12-12T17:30:00+09:00', timeZone: TOKYO_TIME_ZONE },
+					end: { dateTime: '2026-12-12T19:30:00+09:00', timeZone: TOKYO_TIME_ZONE },
+				};
+			});
+			// The official entry for the same 19:00 service is listed under its venue, 湊川伝道館.
 			const shinkaichi = MANUAL_EVENTS.find((event) => event.id === 'manual-shinkaichi-christmas-2026-12-10');
 			if (shinkaichi && isEventInRange(shinkaichi, range)) {
 				events = events.filter((event) => !isShinkaichiChristmasEvent(event));
@@ -1216,10 +1222,9 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			];
 		}
 
-		function renderEventCard(event, todayStart) {
+		function renderEventCard(event, now) {
 			const start = getEventStart(event);
-			const end = getEventEnd(event);
-			const isPast = end.getTime() <= todayStart.getTime();
+			const isPast = hasEventEnded(event, now);
 			const description = formatMultilineText(event.description || '');
 			const location = textFromHtml(event.location || '');
 			const dayNumber = dayNumberFormatter.format(start);
@@ -1319,10 +1324,10 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 			`;
 		}
 
-		function renderMonth(month, events, todayStart) {
+		function renderMonth(month, events, now) {
 			const eventMarkup = events.length
-				? events.map((event) => renderEventCard(event, todayStart)).join('')
-				: '<p class="empty-month">この月の今後の予定は現在登録されていません。</p>';
+				? events.map((event) => renderEventCard(event, now)).join('')
+				: '<p class="empty-month">この月の予定は現在登録されていません。</p>';
 
 			return `
 				<section class="month-block" id="month-${month.key}-events" data-month="${month.key}">
@@ -1440,18 +1445,17 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 
 			try {
 				const { items, updated } = await fetchCalendarEvents(range);
-				const activeEvents = mergeManualEvents(
+				const calendarEvents = mergeManualEvents(
 					items.filter((event) => event.status !== 'cancelled' && !isBlessingNightKagurazakaEvent(event)),
 					range
 				)
-					.filter((event) => !hasEventEnded(event, now))
 					.sort((a, b) => getEventStart(a).getTime() - getEventStart(b).getTime());
 				const grouped = new Map(range.months.map((month) => [month.key, []]));
-				activeEvents.forEach((event) => {
+				calendarEvents.forEach((event) => {
 					const key = getEventMonthKey(event);
 					if (grouped.has(key)) grouped.get(key).push(event);
 				});
-				const eventsByDate = groupEventsByDate(activeEvents);
+				const eventsByDate = groupEventsByDate(calendarEvents);
 				const todayKey = getDateKeyFromDate(range.todayStart);
 
 					if (miniCalendarContainer) {
@@ -1461,7 +1465,7 @@ const encodedCalendarLineText = encodeURIComponent(`${calendarShareTitle}\n${cal
 					}
 				if (monthContainer) {
 					monthContainer.innerHTML = range.months
-						.map((month) => renderMonth(month, grouped.get(month.key) || [], range.todayStart))
+						.map((month) => renderMonth(month, grouped.get(month.key) || [], now))
 						.join('');
 				}
 			} catch (error) {
