@@ -356,6 +356,22 @@ const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(bo
 			</span>
 			<span class="budokan-feature-action">公演詳細・チケット <span aria-hidden="true">→</span></span>
 		</a>
+		<article id="kobe-christmas-report" class="kobe-report" aria-labelledby="kobe-report-title">
+			<div class="report-heading">
+				<p class="report-label">記事紹介</p>
+				<h2 id="kobe-report-title">神戸刑務所で<wbr />クリスマス集会</h2>
+			</div>
+			<div class="report-body">
+				<p><time datetime="2026-12-11">2026年12月11日</time>、兵庫県明石市の神戸刑務所で「受刑者のためのクリスマス特別伝道集会」が開かれ、約140人の受刑者が参加しました。</p>
+				<p>大阪と兵庫の教会から集まった聖歌隊がクリスマスキャロルを歌ったあと、アーサー・ホーランドが幼い頃の体験を語ると、緊張していた会場に笑いが広がりました。</p>
+				<p>「ジーザスは罪人を招くために人となって来られた。それがクリスマス。あなたも招かれている」。記事は、最後の呼びかけに応えた100人近くが、声を合わせて祈ったと伝えています。</p>
+				<p class="thanks">集会のためにお祈りくださった皆さま、ありがとうございました。</p>
+			</div>
+			<a class="report-flyer" href="/assets/kobe-prison-christmas-20261211.jpg" target="_blank" rel="noopener noreferrer">
+				<img src="/assets/kobe-prison-christmas-20261211.jpg" alt="" width="343" height="512" />
+				<span>当日のチラシ<span aria-hidden="true"> ↗</span></span>
+			</a>
+		</article>
 		<details class="home-event-drawer" open>
 			<summary class="home-event-summary">
 				<span class="home-event-summary-media upcoming-events-summary-media" aria-hidden="true">
@@ -752,6 +768,35 @@ const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(bo
 		.budokan-feature-copy { padding: 0; }
 		.budokan-feature-copy span, .budokan-feature-action { font-size: .8rem; }
 		.budokan-feature-action { margin-top: 5px; }
+	}
+
+	.kobe-report {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 144px;
+		grid-template-areas: "heading flyer" "body flyer";
+		gap: 14px 32px;
+		margin-bottom: 20px;
+		padding: clamp(18px, 3vw, 30px);
+		scroll-margin-top: 190px;
+		border-block: 2px solid #9c7739;
+		background: #faf8f2;
+		color: #211e19;
+	}
+	.report-heading { grid-area: heading; align-self: end; }
+	.report-label { font-size: .82rem; color: #79561f; font-weight: 700; letter-spacing: .16em; }
+	.report-heading h2 { font: 700 clamp(1.4rem, 3.2vw, 2rem)/1.4 "Yu Mincho", "Hiragino Mincho ProN", serif; word-break: keep-all; }
+	.report-body { grid-area: body; line-height: 1.85; }
+	.report-body p + p { margin-top: .65em; }
+	.report-body .thanks { font-weight: 700; }
+	.report-flyer { grid-area: flyer; align-self: center; text-align: center; font-size: .8rem; color: #654717; }
+	.report-flyer img { display: block; width: 100%; height: auto; margin-bottom: 5px; }
+	.report-flyer:hover, .report-flyer:focus-visible { text-decoration: underline; }
+	@media (max-width: 700px) {
+		.kobe-report { grid-template-columns: minmax(0, 1fr) 80px; grid-template-areas: "heading flyer" "body body"; gap: 12px; padding: 16px; }
+		.report-heading { align-self: center; }
+		.report-heading h2 { font-size: clamp(1.05rem, 5.25vw, 1.5rem); overflow-wrap: anywhere; }
+		.report-flyer { font-size: .68rem; }
+		.report-body { font-size: .96rem; }
 	}
 
 	.home-event-drawer {
