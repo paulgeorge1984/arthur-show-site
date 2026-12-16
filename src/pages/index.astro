@@ -363,7 +363,16 @@ const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 			<p>クリスマスは、<wbr /><span class="christmas-name">イエス・キリスト</span>の<wbr />誕生を祝う日です。</p>
 			<p>なぜ、ジーザスの誕生が<wbr />今を生きる私たちにとっても<wbr />「良き知らせ」なのでしょうか。</p>
 			<p>アーサー・ホーランドから、<wbr />あなたへ贈る<wbr />クリスマスメッセージです。</p>
-			<a class="christmas-watch" href={christmasVideo} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Facebookで映像を見る</a>
+			<iframe
+				class="christmas-player"
+				title="クリスマスの本当の意味 — アーサー・ホーランド（MajiEpi）"
+				src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(christmasVideo)}&show_text=false&width=768`}
+				width="768" height="432"
+				loading="lazy"
+				allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+				allowfullscreen
+			></iframe>
+			<a class="christmas-fallback" href={christmasVideo} target="_blank" rel="noopener noreferrer">再生できない場合はFacebookで見る <span aria-hidden="true">↗</span></a>
 		</section>
 		<article id="kobe-christmas-report" class="kobe-report" aria-labelledby="kobe-report-title">
 			<div class="report-heading">
@@ -801,13 +810,22 @@ const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 	}
 	.christmas-name { white-space: nowrap; }
 	.christmas-message p + p { margin-top: .6em; }
-	.christmas-watch { display: inline-block; margin-top: 20px; padding: 10px 26px; background: #f0cf90; color: #102925; font-weight: 700; }
-	.christmas-watch:hover, .christmas-watch:focus-visible { background: #fff9e9; }
+	.christmas-player {
+		display: block;
+		width: min(100%, 768px);
+		height: auto;
+		aspect-ratio: 16 / 9;
+		margin: 22px auto 0;
+		border: 0;
+		background: #000;
+	}
+	.christmas-fallback { display: inline-block; margin-top: 10px; font-size: .85rem; color: #efd299; }
+	.christmas-fallback:hover, .christmas-fallback:focus-visible { text-decoration: underline; }
 	@media (max-width: 780px) {
 		.christmas-message p:not(.christmas-from) { font-size: clamp(.88rem, 4vw, 1rem); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 		.christmas-message h2 { font-size: clamp(1.25rem, 5.9vw, 1.75rem); }
 		.christmas-from { font-size: .78rem; letter-spacing: .02em; }
-		.christmas-watch { width: 100%; max-width: 350px; padding-inline: 6px; }
+		.christmas-player { width: calc(100% + 32px); max-width: none; margin-inline: -16px; }
 	}
 
 	.kobe-report {
