@@ -334,6 +334,7 @@ const scriptureBooks = Array.from(new Set(scriptureRows.map((row) => row.book).f
 	});
 const oldTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(book) ?? 999) < 39);
 const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(book) ?? 999) >= 39);
+const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 ---
 
 <Layout
@@ -356,6 +357,14 @@ const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(bo
 			</span>
 			<span class="budokan-feature-action">公演詳細・チケット <span aria-hidden="true">→</span></span>
 		</a>
+		<section class="christmas-message" id="christmas-message" aria-labelledby="christmas-title">
+			<p class="christmas-from">アーサーショーをご覧の皆さまへ</p>
+			<h2 id="christmas-title">クリスマスの本当の意味</h2>
+			<p>クリスマスは、<wbr /><span class="christmas-name">イエス・キリスト</span>の<wbr />誕生を祝う日です。</p>
+			<p>なぜ、ジーザスの誕生が<wbr />今を生きる私たちにとっても<wbr />「良き知らせ」なのでしょうか。</p>
+			<p>アーサー・ホーランドから、<wbr />あなたへ贈る<wbr />クリスマスメッセージです。</p>
+			<a class="christmas-watch" href={christmasVideo} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Facebookで映像を見る</a>
+		</section>
 		<article id="kobe-christmas-report" class="kobe-report" aria-labelledby="kobe-report-title">
 			<div class="report-heading">
 				<p class="report-label">新聞記事</p>
@@ -770,6 +779,35 @@ const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(bo
 		.budokan-feature-copy { padding: 0; }
 		.budokan-feature-copy span, .budokan-feature-action { font-size: .8rem; }
 		.budokan-feature-action { margin-top: 5px; }
+	}
+
+	.christmas-message {
+		margin-bottom: 20px;
+		padding: clamp(20px, 3vw, 34px) 16px;
+		scroll-margin-top: 190px;
+		border: 1px solid #c8a760;
+		background: radial-gradient(ellipse at top, #214640, #0d2424 85%);
+		color: #fffdf5;
+		text-align: center;
+		line-height: 1.9;
+	}
+	.christmas-from { color: #efd299; font-size: .86rem; font-weight: 700; letter-spacing: .08em; }
+	.christmas-from::before, .christmas-from::after { content: "✦"; margin-inline: .65em; }
+	.christmas-message h2 {
+		margin: 10px 0 16px;
+		font: 700 clamp(1.45rem, 3.6vw, 2.15rem)/1.45 "Yu Mincho", "Hiragino Mincho ProN", serif;
+		word-break: keep-all;
+		overflow-wrap: anywhere;
+	}
+	.christmas-name { white-space: nowrap; }
+	.christmas-message p + p { margin-top: .6em; }
+	.christmas-watch { display: inline-block; margin-top: 20px; padding: 10px 26px; background: #f0cf90; color: #102925; font-weight: 700; }
+	.christmas-watch:hover, .christmas-watch:focus-visible { background: #fff9e9; }
+	@media (max-width: 780px) {
+		.christmas-message p:not(.christmas-from) { font-size: clamp(.88rem, 4vw, 1rem); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+		.christmas-message h2 { font-size: clamp(1.25rem, 5.9vw, 1.75rem); }
+		.christmas-from { font-size: .78rem; letter-spacing: .02em; }
+		.christmas-watch { width: 100%; max-width: 350px; padding-inline: 6px; }
 	}
 
 	.kobe-report {
