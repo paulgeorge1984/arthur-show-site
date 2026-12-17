@@ -1,0 +1,96 @@
+---
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) => currentPath.startsWith(href);
+const budokan = { href: "/budokan/", label: "日本武道館", active: isCurrent("/budokan/") };
+const navItems = [
+	budokan,
+	{ href: "/#messages", label: "Arthur Hollands' Message", active: currentPath === "/" },
+	{ href: "/the-lords-angels/", label: "The Lord's Angels", active: isCurrent("/the-lords-angels/") },
+	{ href: "/arthur-hollands-show/", label: "THE ARTHUR HOLLANDS SHOW", active: isCurrent("/arthur-hollands-show/") },
+	{ href: "/friday-night/", label: "FRIDAY NIGHT", active: isCurrent("/friday-night/") },
+	{ href: "/walk-across/", label: "WALK ACROSS", active: isCurrent("/walk-across/") || isCurrent("/walk-across-") },
+	{ href: "/message-jukebox/", label: "BIBLE JUKEBOX", active: isCurrent("/message-jukebox/") },
+	{ href: "/swords-of-words/", label: "THE SWORDS OF WORDS", active: isCurrent("/swords-of-words/") },
+	{ href: "/1000-verses/", label: "厳選 1000 VERSES", active: isCurrent("/1000-verses/") },
+	{ href: "/calendar/", label: "CALENDAR", active: isCurrent("/calendar/") },
+];
+---
+
+<div class="global-nav-shell" data-global-nav-shell>
+	<nav class="global-quick-nav" aria-label="サイト内主要メニューショートカット">
+		<a href={budokan.href} class:list={{ active: budokan.active }}>
+			{budokan.label} <time datetime="2027-03-15">2027.3.15</time>
+		</a>
+	</nav>
+	<button class="global-menu-toggle" type="button" aria-expanded="false" aria-controls="global-section-nav" data-global-menu-toggle>
+		<span class="menu-lines" aria-hidden="true">
+			<i></i>
+			<i></i>
+			<i></i>
+		</span>
+		<strong>SITE MENU</strong>
+	</button>
+	<nav class="global-section-nav" id="global-section-nav" aria-label="サイト内主要メニュー" data-global-section-nav>
+		{navItems.map((item) => (
+			<a
+				href={item.href}
+				class:list={{ active: item.active }}
+			>
+				{item.label}
+				{item === budokan && <time datetime="2027-03-15">2027.3.15</time>}
+			</a>
+		))}
+	</nav>
+</div>
+
+<style>
+	.global-nav-shell nav a[href="/budokan/"] {
+		gap: 10px;
+		padding-inline: 16px;
+		background: linear-gradient(115deg, #ffdf91, #e7bb60);
+		color: #1b1307;
+		border: 1px solid #f6d996;
+		font-size: 1rem;
+		font-weight: 900;
+		letter-spacing: .04em;
+	}
+	.global-nav-shell nav a[href="/budokan/"] time {
+		border-left: 1px solid #8a6329;
+		padding-left: 10px;
+		font: 700 .85rem/1.2 var(--font-head, sans-serif);
+		letter-spacing: .025em;
+	}
+	.global-nav-shell nav a[href="/budokan/"]:is(:hover, :focus-visible) {
+		background: #ffebae;
+		text-decoration: underline;
+	}
+	@media (min-width: 981px) {
+		.global-nav-shell .global-section-nav { max-width: 1440px; gap: 4px; align-items: center; }
+		.global-nav-shell .global-section-nav a { min-height: 38px; padding-inline: clamp(5px, .55vw, 10px); }
+	}
+	@media (max-width: 980px) {
+		.global-nav-shell[data-global-nav-shell] {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: center;
+			gap: 0 14px;
+			padding: 8px 14px;
+		}
+		.global-nav-shell .global-quick-nav { margin: 0; padding: 0; border: 0; }
+		.global-nav-shell .global-quick-nav a[href="/budokan/"] {
+			width: 100%;
+			min-height: 44px;
+			padding-inline: 4px;
+			font-size: clamp(.84rem, 4vw, 1.05rem);
+		}
+		.global-nav-shell .global-menu-toggle { border: 0; gap: 9px; min-height: 44px; }
+		.global-nav-shell .global-menu-toggle strong { font-size: .78rem; letter-spacing: .075em; }
+		.global-nav-shell .global-section-nav { grid-column: 1 / -1; max-height: 60dvh; overflow-y: auto; }
+		.global-nav-shell .global-section-nav a[href="/budokan/"] { display: none; }
+	}
+	@media (max-width: 359px) {
+		.global-nav-shell[data-global-nav-shell] { gap: 0 9px; padding-inline: 9px; }
+		.global-nav-shell nav a[href="/budokan/"] { gap: 6px; }
+		.global-nav-shell nav a[href="/budokan/"] time { padding-left: 6px; font-size: .75rem; }
+	}
+</style>

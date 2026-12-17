@@ -352,7 +352,7 @@ const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 			<img src="/assets/giovanni-budokan-20270315.png" alt="" width="1200" height="1200" />
 			<span class="budokan-feature-copy">
 				<span>2027年3月15日（月）</span>
-				<strong>アーサー・ホーランド 日本武道館出演決定</strong>
+				<strong><span>アーサー・ホーランド</span> <b>日本武道館</b>出演決定</strong>
 				<span lang="en">GIOVANNI DREAM OF SOUL 2027</span>
 			</span>
 			<span class="budokan-feature-action">公演詳細・チケット <span aria-hidden="true">→</span></span>
@@ -776,10 +776,13 @@ const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 		padding: 0 20px;
 	}
 
-	.budokan-feature { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(12px, 2.5vw, 32px); margin-bottom: 20px; padding-right: 22px; background: #191623; color: #fff; border: 1px solid #c8a760; text-decoration: none; }
+	.budokan-feature { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(12px, 2.5vw, 32px); margin-bottom: 20px; padding-right: 22px; background: linear-gradient(110deg, #211c29, #100f14 76%); color: #fff; border: 1px solid #c8a760; text-decoration: none; }
 	.budokan-feature img { display: block; width: clamp(86px, 13vw, 158px); height: auto; }
 	.budokan-feature-copy { display: grid; gap: 3px; line-height: 1.35; padding: 8px 0; }
-	.budokan-feature-copy strong { font-size: clamp(1.1rem, 2.6vw, 2rem); text-wrap: balance; }
+	.budokan-feature-copy strong { font-size: clamp(1rem, 2.3vw, 1.6rem); white-space: nowrap; }
+	.budokan-feature-copy strong span { display: block; color: white; font-size: .68em; letter-spacing: .06em; }
+	.budokan-feature-copy strong b { color: #ffda85; font-size: 1.55em; font-weight: 900; margin-right: .18em; }
+	.budokan-feature .budokan-feature-action { width: fit-content; padding: 10px 16px; color: #1b1307; background: #f3cd7b; white-space: nowrap; }
 	.budokan-feature-copy span, .budokan-feature-action { color: #eed294; font-weight: 700; }
 	.budokan-feature:hover .budokan-feature-action, .budokan-feature:focus-visible .budokan-feature-action { text-decoration: underline; }
 	@media (max-width: 680px) {
@@ -787,7 +790,10 @@ const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 		.budokan-feature img { grid-row: span 2; }
 		.budokan-feature-copy { padding: 0; }
 		.budokan-feature-copy span, .budokan-feature-action { font-size: .8rem; }
-		.budokan-feature-action { margin-top: 5px; }
+		.budokan-feature .budokan-feature-action { margin-top: 5px; padding: 6px 10px; }
+		.budokan-feature-copy strong { font-size: clamp(.78rem, 3.65vw, 1.25rem); }
+		.budokan-feature-copy strong span { font-size: .8rem; }
+		.budokan-feature-copy span[lang] { font-size: clamp(.6rem, 2.65vw, .8rem); }
 	}
 
 	.christmas-message {

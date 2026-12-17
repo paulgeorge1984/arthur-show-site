@@ -1,4 +1,5 @@
 ---
+import GlobalNav from "../components/GlobalNav.astro";
 import SiteFooter from '../components/SiteFooter.astro';
 import LanguageMenu from '../components/LanguageMenu.astro';
 import MobileSavePrompt from '../components/MobileSavePrompt.astro';
@@ -103,28 +104,6 @@ const structuredDataList = [
 			? [structuredData]
 			: []),
 ];
-const currentPath = Astro.url.pathname;
-const isCurrent = (href: string) => {
-	if (href === '/') return currentPath === '/';
-	return currentPath.startsWith(href);
-};
-const navItems = [
-	{ href: "/budokan/", label: "武道館", active: isCurrent("/budokan/") },
-	{ href: "/#messages", label: "Arthur Hollands' Message", active: currentPath === "/" },
-	{ href: "/walk-across-fuji-2026/", label: "富士山一周十字架行進 2026", active: isCurrent("/walk-across-fuji-2026/") },
-	{ href: "/walk-across-sado/", label: "SADO ISLAND 2026", active: isCurrent("/walk-across-sado/") },
-	{ href: "/walk-across-goto2026/", label: "GOTO ISLANDS 2026", active: isCurrent("/walk-across-goto2026/") },
-	{ href: "/the-lords-angels/", label: "The Lord's Angels", active: isCurrent("/the-lords-angels/") },
-	{ href: "/diviner/", label: "DIVINER", active: isCurrent("/diviner/") },
-	{ href: "/arthur-hollands-show/", label: "THE ARTHUR HOLLANDS SHOW", active: isCurrent("/arthur-hollands-show/") },
-	{ href: "/friday-night/", label: "FRIDAY NIGHT", active: isCurrent("/friday-night/") },
-	{ href: "/walk-across/", label: "WALK ACROSS", active: isCurrent("/walk-across/") },
-	{ href: "/walk-across-awaji2026/", label: "WALK ACROSS AWAJI 2026", active: isCurrent("/walk-across-awaji2026/") },
-	{ href: "/message-jukebox/", label: "BIBLE JUKEBOX", active: isCurrent("/message-jukebox/") },
-	{ href: "/swords-of-words/", label: "THE SWORDS OF WORDS", active: isCurrent("/swords-of-words/") },
-	{ href: "/1000-verses/", label: "厳選 1000 VERSES", active: isCurrent("/1000-verses/") },
-	{ href: "/calendar/", label: "CALENDAR", active: isCurrent("/calendar/") },
-];
 ---
 
 <!doctype html>
@@ -192,36 +171,7 @@ const navItems = [
 						<LanguageMenu pagePath={noindex ? undefined : canonicalPath} />
 					</div>
 				</header>
-				<div class="global-nav-shell" data-global-nav-shell>
-					<nav class="global-quick-nav" aria-label="サイト内主要メニューショートカット">
-						{navItems.map((item) => (
-							<a
-								href={item.href}
-								class:list={{ active: item.active }}
-							>
-								{item.label}
-							</a>
-						))}
-					</nav>
-					<button class="global-menu-toggle" type="button" aria-expanded="false" aria-controls="global-section-nav" data-global-menu-toggle>
-						<span class="menu-lines" aria-hidden="true">
-							<i></i>
-							<i></i>
-							<i></i>
-						</span>
-						<strong>SITE MENU</strong>
-					</button>
-					<nav class="global-section-nav" id="global-section-nav" aria-label="サイト内主要メニュー" data-global-section-nav>
-						{navItems.map((item) => (
-							<a
-								href={item.href}
-								class:list={{ active: item.active }}
-							>
-								{item.label}
-							</a>
-						))}
-					</nav>
-				</div>
+				<GlobalNav />
 			</>
 		)}
 
@@ -543,9 +493,6 @@ const navItems = [
 			font-size: 0.86rem;
 		}
 	}
-
-	.global-nav-shell nav a[href="/budokan/"] { background: #e5c378; color: #17120c; border-color: #e5c378; }
-	.global-nav-shell nav a[href="/budokan/"]:is(:hover, :focus-visible) { background: #ffe3a1; text-decoration: underline; }
 
 	.site-footer { background: var(--color-black); color: var(--color-white); padding: 60px 0 30px; margin-top: 80px; }
 	.container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; }
