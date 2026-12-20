@@ -334,7 +334,7 @@ const scriptureBooks = Array.from(new Set(scriptureRows.map((row) => row.book).f
 	});
 const oldTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(book) ?? 999) < 39);
 const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(book) ?? 999) >= 39);
-const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
+const christmasVideoId = '7neugxg-C40';
 ---
 
 <Layout
@@ -365,14 +365,15 @@ const christmasVideo = 'https://www.facebook.com/reel/1503800401644643/';
 			<p>アーサー・ホーランドから、<wbr />あなたへ贈る<wbr />クリスマスメッセージです。</p>
 			<iframe
 				class="christmas-player"
-				title="クリスマスの本当の意味 — アーサー・ホーランド（MajiEpi）"
-				src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(christmasVideo)}&show_text=false&width=768`}
+				title="え、クリスマスって何！？季節の本当の意味｜アーサー・ホーランド（my一歩）"
+				src={`https://www.youtube-nocookie.com/embed/${christmasVideoId}?playsinline=1`}
 				width="768" height="432"
 				loading="lazy"
-				allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+				referrerpolicy="strict-origin-when-cross-origin"
+				allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
 				allowfullscreen
 			></iframe>
-			<a class="christmas-fallback" href={christmasVideo} target="_blank" rel="noopener noreferrer">再生できない場合はFacebookで見る <span aria-hidden="true">↗</span></a>
+			<a class="christmas-fallback" href={`https://youtu.be/${christmasVideoId}`} target="_blank" rel="noopener noreferrer">再生できない場合はYouTubeで見る <span aria-hidden="true">↗</span></a>
 		</section>
 		<article id="kobe-christmas-report" class="kobe-report" aria-labelledby="kobe-report-title">
 			<div class="report-heading">
