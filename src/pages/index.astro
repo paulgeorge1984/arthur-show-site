@@ -1,7 +1,6 @@
 ---
 import GiovanniBudokanEvent from '../components/GiovanniBudokanEvent.astro';
 import BlessingNightShimokitazawa2027 from '../components/BlessingNightShimokitazawa2027.astro';
-import NarimasuChristmasEve2026 from '../components/NarimasuChristmasEve2026.astro';
 import Layout from '../layouts/Layout.astro';
 import YoutubeSubscribeBanner from '../components/YoutubeSubscribeBanner.astro';
 import { getCollection } from 'astro:content';
@@ -333,7 +332,6 @@ const scriptureBooks = Array.from(new Set(scriptureRows.map((row) => row.book).f
 	});
 const oldTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(book) ?? 999) < 39);
 const newTestamentBooks = scriptureBooks.filter((book) => (bibleBookOrder.get(book) ?? 999) >= 39);
-const christmasVideoId = '7neugxg-C40';
 ---
 
 <Layout
@@ -356,42 +354,6 @@ const christmasVideoId = '7neugxg-C40';
 			</span>
 			<span class="budokan-feature-action">公演詳細・チケット <span aria-hidden="true">→</span></span>
 		</a>
-		<section class="christmas-message" id="christmas-message" aria-labelledby="christmas-title">
-			<p class="christmas-from">アーサーショーをご覧の皆さまへ</p>
-			<h2 id="christmas-title">クリスマスの本当の意味</h2>
-			<p>クリスマスは、<wbr /><span class="christmas-name">イエス・キリスト</span>の<wbr />誕生を祝う日です。</p>
-			<p>なぜ、ジーザスの誕生が<wbr />今を生きる私たちにとっても<wbr />「良き知らせ」なのでしょうか。</p>
-			<p>アーサー・ホーランドから、<wbr />あなたへ贈る<wbr />クリスマスメッセージです。</p>
-			<iframe
-				class="christmas-player"
-				title="え、クリスマスって何！？季節の本当の意味｜アーサー・ホーランド（my一歩）"
-				src={`https://www.youtube-nocookie.com/embed/${christmasVideoId}?playsinline=1`}
-				width="768" height="432"
-				loading="lazy"
-				referrerpolicy="strict-origin-when-cross-origin"
-				allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-				allowfullscreen
-			></iframe>
-			<a class="christmas-fallback" href={`https://youtu.be/${christmasVideoId}`} target="_blank" rel="noopener noreferrer">再生できない場合はYouTubeで見る <span aria-hidden="true">↗</span></a>
-		</section>
-		<article id="kobe-christmas-report" class="kobe-report" aria-labelledby="kobe-report-title">
-			<div class="report-heading">
-				<p class="report-label">新聞記事</p>
-				<h2 id="kobe-report-title">神戸刑務所で<wbr />クリスマス集会</h2>
-				<p class="report-date">開催日　<time datetime="2026-12-11">2026年12月11日</time>　兵庫県明石市</p>
-			</div>
-			<a class="report-paper" href="/assets/kobe-prison-christmas-20261211-article.jpg" target="_blank" rel="noopener noreferrer">
-				<img src="/assets/kobe-prison-christmas-20261211-article.jpg" width="931" height="1252"
-					alt="神戸刑務所でクリスマス集会　受刑者140人に向けアーサー氏「ジーザスは罪人を招くため来られた」記事全文と写真" />
-				<span>紙面を拡大する <span aria-hidden="true">↗</span></span>
-			</a>
-			<div class="report-body">
-				<a class="report-pdf" href="/assets/kobe-prison-christmas-20261211-article.pdf" target="_blank" rel="noopener noreferrer">記事をPDFで読む <span aria-hidden="true">↗</span></a>
-				<p>神戸刑務所で開かれた「受刑者のためのクリスマス特別伝道集会」に、約140人の受刑者が参加しました。</p>
-				<p>アーサー・ホーランドが「あなたも招かれている」と語りかけると、100人近くが声を合わせて祈りました。</p>
-				<p>集会のためにお祈りくださった皆さま、ありがとうございました。</p>
-			</div>
-		</article>
 		<details class="home-event-drawer" open>
 			<summary class="home-event-summary">
 				<span class="home-event-summary-media upcoming-events-summary-media" aria-hidden="true">
@@ -401,7 +363,7 @@ const christmasVideoId = '7neugxg-C40';
 				<span class="home-event-summary-copy">
 					<span class="home-event-summary-kicker">EVENT INFO</span>
 					<strong>イベント案内</strong>
-					<span>2027年3/15 GIOVANNI DREAM OF SOUL 2027 日本武道館／12/24 成増クリスマスイブ礼拝／2027年1/22 BLESSING NIGHT 下北沢</span>
+					<span>2027年3/15 GIOVANNI DREAM OF SOUL 2027 日本武道館／2027年1/22 BLESSING NIGHT 下北沢</span>
 				</span>
 				<span class="home-event-summary-action" aria-hidden="true">
 					<span class="closed">見る</span>
@@ -410,7 +372,6 @@ const christmasVideoId = '7neugxg-C40';
 			</summary>
 			<div class="home-event-panel">
 				<GiovanniBudokanEvent />
-				<NarimasuChristmasEve2026 />
 				<BlessingNightShimokitazawa2027 />
 			</div>
 		</details>
@@ -793,76 +754,6 @@ const christmasVideoId = '7neugxg-C40';
 		.budokan-feature-copy strong { font-size: clamp(.78rem, 3.65vw, 1.25rem); }
 		.budokan-feature-copy strong span { font-size: .8rem; }
 		.budokan-feature-copy span[lang] { font-size: clamp(.6rem, 2.65vw, .8rem); }
-	}
-
-	.christmas-message {
-		margin-bottom: 20px;
-		padding: clamp(20px, 3vw, 34px) 16px;
-		scroll-margin-top: 190px;
-		border: 1px solid #c8a760;
-		background: radial-gradient(ellipse at top, #214640, #0d2424 85%);
-		color: #fffdf5;
-		text-align: center;
-		line-height: 1.9;
-	}
-	.christmas-from { color: #efd299; font-size: .86rem; font-weight: 700; letter-spacing: .08em; }
-	.christmas-from::before, .christmas-from::after { content: "✦"; margin-inline: .65em; }
-	.christmas-message h2 {
-		margin: 10px 0 16px;
-		font: 700 clamp(1.45rem, 3.6vw, 2.15rem)/1.45 "Yu Mincho", "Hiragino Mincho ProN", serif;
-		word-break: keep-all;
-		overflow-wrap: anywhere;
-	}
-	.christmas-name { white-space: nowrap; }
-	.christmas-message p + p { margin-top: .6em; }
-	.christmas-player {
-		display: block;
-		width: min(100%, 768px);
-		height: auto;
-		aspect-ratio: 16 / 9;
-		margin: 22px auto 0;
-		border: 0;
-		background: #000;
-	}
-	.christmas-fallback { display: inline-block; margin-top: 10px; font-size: .85rem; color: #efd299; }
-	.christmas-fallback:hover, .christmas-fallback:focus-visible { text-decoration: underline; }
-	@media (max-width: 780px) {
-		.christmas-message p:not(.christmas-from) { font-size: clamp(.88rem, 4vw, 1rem); text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
-		.christmas-message h2 { font-size: clamp(1.25rem, 5.9vw, 1.75rem); }
-		.christmas-from { font-size: .78rem; letter-spacing: .02em; }
-		.christmas-player { width: calc(100% + 32px); max-width: none; margin-inline: -16px; }
-	}
-
-	.kobe-report {
-		display: grid;
-		grid-template-columns: minmax(0, 1.65fr) minmax(280px, 1fr);
-		grid-template-areas: "paper heading" "paper body";
-		grid-template-rows: auto 1fr;
-		gap: 16px 26px;
-		margin-bottom: 20px;
-		padding: 24px;
-		scroll-margin-top: 190px;
-		border-block: 2px solid #9c7739;
-		background: #faf8f2;
-		color: #211e19;
-	}
-	.report-heading { grid-area: heading; }
-	.report-label { font-size: .82rem; color: #79561f; font-weight: 700; letter-spacing: .16em; }
-	.report-heading h2 { margin: 6px 0; font: 700 clamp(1.5rem, 3.2vw, 2rem)/1.4 "Yu Mincho", "Hiragino Mincho ProN", serif; word-break: keep-all; }
-	.report-date { font-size: .85rem; color: #625743; }
-	.report-paper { grid-area: paper; align-self: start; text-align: center; font-size: .9rem; color: #654717; }
-	.report-paper img { display: block; width: 100%; height: auto; margin-bottom: 8px; border: 1px solid #ded7cb; cursor: zoom-in; }
-	.report-paper:hover, .report-paper:focus-visible { text-decoration: underline; }
-	.report-body { grid-area: body; line-height: 1.85; }
-	.report-body p { margin-top: 1em; }
-	.report-pdf { display: inline-block; background: #211e19; color: #fff; padding: 10px 20px; font-size: .95rem; font-weight: 700; }
-	.report-pdf:hover, .report-pdf:focus-visible { background: #705323; }
-	@media (max-width: 780px) {
-		.kobe-report { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "paper" "body"; grid-template-rows: auto; gap: 12px; padding: 16px 0; }
-		.report-heading, .report-body { padding-inline: 14px; }
-		.report-heading h2 { font-size: clamp(1.1rem, 5vw, 1.55rem); overflow-wrap: anywhere; }
-		.report-body { font-size: .96rem; }
-		.report-pdf { display: block; text-align: center; }
 	}
 
 	.home-event-drawer {
